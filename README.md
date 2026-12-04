@@ -1,21 +1,35 @@
-<<<<<<< HEAD
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
 # TB-IOT
-Sistem Pemantauan Kualitas Air Minum Berbasis IOT di Kampus UNPAR 
->>>>>>> 170a445fd6fca4b48b31884d387d0f29c96b2d3c
+
+Sistem Pemantauan Kualitas Air Minum Berbasis IOT di Kampus UNPAR.
+
+## Menjalankan Frontend
+
+Pastikan Node.js dan npm sudah terpasang. Dari folder utama repository, jalankan:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Setelah Vite berjalan, buka alamat yang ditampilkan di terminal (biasanya `http://localhost:5173`).
+
+`npm install` cukup dijalankan saat pertama kali menyiapkan project atau setelah dependensi berubah. Untuk menjalankan frontend pada kesempatan berikutnya:
+
+```bash
+cd frontend
+npm run dev
+```
+
+### Pemeriksaan opsional
+
+Jalankan perintah berikut dari folder `frontend`:
+
+```bash
+npm run lint
+npm run build
+```
+
+## Catatan
+
+Frontend saat ini masih menggunakan data contoh dan belum terhubung ke backend. Login juga masih berupa simulasi: gunakan email dengan format valid dan password apa pun yang tidak kosong.
