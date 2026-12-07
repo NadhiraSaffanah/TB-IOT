@@ -1,0 +1,172 @@
+{
+    "water_refill_stations": {
+        "1": {
+            "idStation": 1,
+            "nama": "Station 1",
+            "lokasi": "Lobby Gedung 10",
+            "status": "aktif"
+        },
+        "2": {
+            "idStation": 2,
+            "nama": "Station 2",
+            "lokasi": "Lantai Semi Basement",
+            "status": "aktif"
+        }
+    },
+    "node_sensors": {
+        "1": {
+            "idNode": 1,
+            "idStation": 1,
+            "kode": "NODE-001",
+            "tanggal_pemasangan": "2026-11-15",
+            "status": "aktif"
+        },
+        "2": {
+            "idNode": 2,
+            "idStation": 2,
+            "kode": "NODE-002",
+            "tanggal_pemasangan": "2026-11-15",
+            "status": "aktif"
+        }
+    },
+    "sensors": {
+        "1": {
+            "idSensor": 1,
+            "idNode": 1,
+            "jenis": "Suhu",
+            "model": "DS18B20",
+            "satuan": "°C",
+            "status": "aktif"
+        },
+        "2": {
+            "idSensor": 2,
+            "idNode": 1,
+            "jenis": "pH",
+            "model": "PH-4502C",
+            "satuan": "pH",
+            "status": "aktif"
+        },
+        "3": {
+            "idSensor": 3,
+            "idNode": 1,
+            "jenis": "TDS",
+            "model": "TDS Meter V1.0",
+            "satuan": "ppm",
+            "status": "aktif"
+        },
+        "4": {
+            "idSensor": 4,
+            "idNode": 1,
+            "jenis": "Kekeruhan",
+            "model": "SEN0189",
+            "satuan": "NTU",
+            "status": "aktif"
+        },
+        "5": {
+            "idSensor": 5,
+            "idNode": 2,
+            "jenis": "Suhu",
+            "model": "DS18B20",
+            "satuan": "°C",
+            "status": "aktif"
+        },
+        "6": {
+            "idSensor": 6,
+            "idNode": 2,
+            "jenis": "pH",
+            "model": "PH-4502C",
+            "satuan": "pH",
+            "status": "aktif"
+        },
+        "7": {
+            "idSensor": 7,
+            "idNode": 2,
+            "jenis": "TDS",
+            "model": "TDS Meter V1.0",
+            "satuan": "ppm",
+            "status": "aktif"
+        },
+        "8": {
+            "idSensor": 8,
+            "idNode": 2,
+            "jenis": "Kekeruhan",
+            "model": "SEN0189",
+            "satuan": "NTU",
+            "status": "aktif"
+        }
+    },
+    "pengukuran": {
+        "1": {
+            "idPengukuran": 1,
+            "idSensor": 1,
+            "waktu_pengukuran": "2026-11-30T13:00:00+07:00",
+            "hasil_pengukuran": 20,
+            "status_pengukuran": "normal"
+        },
+        "2": {
+            "idPengukuran": 2,
+            "idSensor": 2,
+            "waktu_pengukuran": "2026-11-30T13:00:00+07:00",
+            "hasil_pengukuran": 7.2,
+            "status_pengukuran": "normal"
+        },
+        "3": {
+            "idPengukuran": 3,
+            "idSensor": 3,
+            "waktu_pengukuran": "2026-11-30T13:00:00+07:00",
+            "hasil_pengukuran": 145,
+            "status_pengukuran": "normal"
+        },
+        "4": {
+            "idPengukuran": 4,
+            "idSensor": 4,
+            "waktu_pengukuran": "2026-11-30T13:00:00+07:00",
+            "hasil_pengukuran": 1.1,
+            "status_pengukuran": "normal"
+        },
+        "5": {
+            "idPengukuran": 5,
+            "idSensor": 5,
+            "waktu_pengukuran": "2026-11-29T10:00:00+07:00",
+            "hasil_pengukuran": 26,
+            "status_pengukuran": "normal"
+        },
+        "6": {
+            "idPengukuran": 6,
+            "idSensor": 6,
+            "waktu_pengukuran": "2026-11-29T10:00:00+07:00",
+            "hasil_pengukuran": 7.0,
+            "status_pengukuran": "normal"
+        },
+        "7": {
+            "idPengukuran": 7,
+            "idSensor": 7,
+            "waktu_pengukuran": "2026-11-29T10:00:00+07:00",
+            "hasil_pengukuran": 120,
+            "status_pengukuran": "abnormal"
+        },
+        "8": {
+            "idPengukuran": 8,
+            "idSensor": 8,
+            "waktu_pengukuran": "2026-11-29T10:00:00+07:00",
+            "hasil_pengukuran": 0.8,
+            "status_pengukuran": "abnormal"
+        },
+        "9": {
+            "idPengukuran": 9,
+            "idSensor": 7,
+            "waktu_pengukuran": "2026-11-29T09:00:00+07:00",
+            "hasil_pengukuran": 350,
+            "status_pengukuran": "abnormal"
+        }
+    },
+    "notifikasi": {
+        "1": {
+            "idNotifikasi": 1,
+            "idPengukuran": 9,
+            "judul": "Station 2",
+            "pesan": "Nilai TDS > 300 mg/L",
+            "waktu": "2026-11-29T09:00:00+07:00"
+        }
+    }
+}
