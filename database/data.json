@@ -168,5 +168,19 @@
             "pesan": "Nilai TDS > 300 mg/L",
             "waktu": "2026-11-29T09:00:00+07:00"
         }
+    },
+    "users" : {
+        "1": {
+            "idUser": 1,
+            "nama": "Admin",
+            "email": "admin@gmail.com",
+            "password": "admin123"
+        },
+        "2": {
+            "idUser": 2,
+            "nama": "iot",
+            "email": "iot@gmail.com",
+            "password": "iot123"
+        }
     }
 }
