@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Routes, Route, Navigate, useNavigate, useLocation, useParams } from 'react-router-dom'
 import './App.css'
 import ConfirmationDialog from './components/ConfirmationDialog.jsx'
 import Header from './components/Header.jsx'
@@ -18,35 +19,60 @@ const initialNotifications = [
   },
 ]
 
+// Komponen pembungkus khusus untuk rute Edit agar bisa mengambil parameter :id dari URL
+function EditStationWrapper({ stations, onCancel, onSave }) {
+  const { id } = useParams()
+  const stationToEdit = stations.find((item) => String(item.id) === id)
+
+  // Jika ID tidak ditemukan di data, kembalikan ke daftar station
+  if (!stationToEdit) {
+    return <Navigate to="/stations" replace />
+  }
+
+  return (
+    <ManageStationsPage
+      station={stationToEdit}
+      onCancel={onCancel}
+      onSave={onSave}
+    />
+  )
+}
+
 function App() {
   const [loggedIn, setLoggedIn] = useState(false)
-  const [page, setPage] = useState('stations')
   const [stations, setStations] = useState(initialStations)
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [notifications, setNotifications] = useState(initialNotifications)
-  const [editingStation, setEditingStation] = useState(null)
   const [stationToArchive, setStationToArchive] = useState(null)
 
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  function handleLogin() {
+    setLoggedIn(true)
+    navigate('/stations')
+  }
+
   function showStationList() {
-    setPage('stations')
-    setEditingStation(null)
     setNotificationsOpen(false)
+    navigate('/stations')
   }
 
   function addStation() {
-    setEditingStation(null)
-    setPage('manage')
+    navigate('/stations/add')
   }
 
   function editStation(station) {
-    setEditingStation(station)
-    setPage('manage')
+    navigate(`/stations/edit/${station.id}`)
   }
 
   function saveStation(station) {
-    setStations((current) => editingStation
-      ? current.map((item) => item.id === editingStation.id ? station : item)
-      : [...current, station])
+    setStations((current) => {
+      const exists = current.some((item) => item.id === station.id)
+      return exists
+        ? current.map((item) => (item.id === station.id ? station : item))
+        : [...current, station]
+    })
     showStationList()
   }
 
@@ -58,57 +84,120 @@ function App() {
   function confirmArchiveStation() {
     if (!stationToArchive) return
 
-    setStations((current) => current.map((item) => item.id === stationToArchive.id
-      ? { ...item, archivedAt: new Date().toISOString() }
-      : item))
+    setStations((current) =>
+      current.map((item) =>
+        item.id === stationToArchive.id
+          ? { ...item, archivedAt: new Date().toISOString() }
+          : item
+      )
+    )
     setStationToArchive(null)
   }
 
   function restoreStation(stationId) {
-    setStations((current) => current.map((item) => item.id === stationId
-      ? { ...item, archivedAt: null }
-      : item))
+    setStations((current) =>
+      current.map((item) =>
+        item.id === stationId ? { ...item, archivedAt: null } : item
+      )
+    )
   }
 
   function resolveNotification(notificationId) {
-    setNotifications((current) => current.map((notification) => notification.id === notificationId
-      ? { ...notification, resolved: true }
-      : notification))
+    setNotifications((current) =>
+      current.map((notification) =>
+        notification.id === notificationId
+          ? { ...notification, resolved: true }
+          : notification
+      )
+    )
   }
 
   const activeStations = stations.filter((station) => !station.archivedAt)
   const archivedStations = stations.filter((station) => station.archivedAt)
 
+  // Jika belum login, arahkan semua akses ke /login
   if (!loggedIn) {
-    return <LoginPage onLogin={() => setLoggedIn(true)} />
+    return (
+      <Routes>
+        <Route path="/login" element={<LoginPage onLogin={handleLogin} />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    )
   }
 
-  const isManaging = page === 'manage'
+  // Cek path aktif untuk menyesuaikan judul Header
+  const isAdding = location.pathname === '/stations/add'
+  const isEditing = location.pathname.startsWith('/stations/edit/')
+
+  let headerTitle = 'Smart Water Quality UNPAR'
+  let headerSubtitle = 'Sistem pemantauan kualitas air water refill station'
+
+  if (isAdding) {
+    headerTitle = 'Tambah Water Refill Station'
+    headerSubtitle = ''
+  } else if (isEditing) {
+    headerTitle = 'Edit Water Refill Station'
+    headerSubtitle = ''
+  }
 
   return (
     <div className="app-shell">
       <Header
-        title={isManaging ? 'Tambah Water Refill Station' : 'Smart Water Quality UNPAR'}
-        subtitle={isManaging ? '' : 'Sistem pemantauan kualitas air water refill station'}
+        title={headerTitle}
+        subtitle={headerSubtitle}
         onNotifications={() => setNotificationsOpen((open) => !open)}
-        hasUnresolvedNotifications={notifications.some((notification) => !notification.resolved)}
+        hasUnresolvedNotifications={notifications.some(
+          (notification) => !notification.resolved
+        )}
       />
-      {isManaging ? (
-        <ManageStationsPage
-          station={editingStation}
-          onCancel={showStationList}
-          onSave={saveStation}
+
+      <Routes>
+        {/* Redirect root path "/" ke "/stations" */}
+        <Route path="/" element={<Navigate to="/stations" replace />} />
+
+        {/* Halaman Daftar Station */}
+        <Route
+          path="/stations"
+          element={
+            <StationListPage
+              stations={activeStations}
+              archivedStations={archivedStations}
+              onAdd={addStation}
+              onEdit={editStation}
+              onArchive={archiveStation}
+              onRestore={restoreStation}
+            />
+          }
         />
-      ) : (
-        <StationListPage
-          stations={activeStations}
-          archivedStations={archivedStations}
-          onAdd={addStation}
-          onEdit={editStation}
-          onArchive={archiveStation}
-          onRestore={restoreStation}
+
+        {/* Halaman Tambah Station */}
+        <Route
+          path="/stations/add"
+          element={
+            <ManageStationsPage
+              station={null}
+              onCancel={showStationList}
+              onSave={saveStation}
+            />
+          }
         />
-      )}
+
+        {/* Halaman Edit Station dengan parameter ID */}
+        <Route
+          path="/stations/edit/:id"
+          element={
+            <EditStationWrapper
+              stations={stations}
+              onCancel={showStationList}
+              onSave={saveStation}
+            />
+          }
+        />
+
+        {/* Fallback jika user membuka URL yang tidak ada */}
+        <Route path="*" element={<Navigate to="/stations" replace />} />
+      </Routes>
+
       {notificationsOpen && (
         <NotificationPopover
           notifications={notifications}
@@ -116,6 +205,7 @@ function App() {
           onClose={() => setNotificationsOpen(false)}
         />
       )}
+
       {stationToArchive && (
         <ConfirmationDialog
           stationName={stationToArchive.name}
